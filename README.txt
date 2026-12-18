@@ -1,5 +1,14 @@
-RUNNING MANAGER PWA v3
+RUNNING MANAGER PWA v4
 
-Modifica del calcolatore: ora accetta tempi nel formato minuti/secondi 3'28'' (equivalente a 208 secondi), il formato mm:ss.cc e i secondi totali. Sotto il campo tempo ci sono due pulsanti che inseriscono il separatore dei minuti (') e quello dei secondi (''). Su iPhone la tastiera di sistema non è personalizzabile da una pagina web: i due pulsanti sono quindi integrati subito sotto il campo numerico e funzionano insieme alla tastiera.
+CORREZIONI
+- Il tempo nel formato 3'28'' viene interpretato correttamente come 208 secondi. Sono supportati anche 3'28", 3′28″, mm:ss e secondi totali.
+- Il pulsante Pulisci azzera il tempo, la frequenza cardiaca, le rilevazioni e il cronometro, ripristinando la distanza a 300 metri.
+- Cache offline aggiornata alla versione v4.
 
-Per aggiornare: caricare nel repository GitHub i file di questo pacchetto nella cartella principale, sovrascrivendo quelli esistenti. In particolare index.html e service-worker.js sono stati modificati; gli altri file sono inclusi per comodità. Dopo il commit, attendere la pubblicazione e riaprire l'app online per scaricare la cache v3. Effettuare prima un backup per prudenza.
+AGGIORNAMENTO
+1. Prima di aggiornare, esportare un backup dall’app.
+2. Caricare tutti i file di questo pacchetto nella cartella principale del repository GitHub, sostituendo quelli esistenti.
+3. Fare Commit changes e attendere la spunta verde in Actions > pages build and deployment.
+4. Aprire il sito online una volta con Internet e poi riaprire l’app installata.
+
+I dati dell’archivio sono conservati nel browser e non vengono cancellati da questo aggiornamento. Il backup resta comunque consigliato.

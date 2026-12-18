@@ -58,7 +58,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function toast(msg){let t=$('#toast');t.textContent=msg;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',2600)}
 function fmtTime(sec){let cs=Math.round((sec%1)*100),whole=Math.floor(sec),m=Math.floor(whole/60),s=whole%60;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(cs).padStart(2,'0')}`}
-function parseTime(v){let x=String(v).trim().replace(/,/g,'.');if(!x)return NaN;let apostrophe=x.match(/^(\d+)\s*['′]\s*(\d+(?:\.\d+)?)\s*(?:["″]{1,2})?$/);if(apostrophe){let mins=Number(apostrophe[1]),secs=Number(apostrophe[2]);if(secs>=60)return NaN;return mins*60+secs}if(x.includes(':')){let p=x.split(':').map(Number);return p.length===2?p[0]*60+p[1]:p[0]*3600+p[1]*60+p[2]}return Number(x)}
+function parseTime(v){let x=String(v).trim().replace(/,/g,'.');if(!x)return NaN;const apostrophe=x.match(/^(\d+)\s*['′’]\s*(\d+(?:\.\d+)?)\s*(?:'{1,2}|[\"″”])?$/);if(apostrophe){let mins=Number(apostrophe[1]),secs=Number(apostrophe[2]);if(!Number.isFinite(mins)||!Number.isFinite(secs)||secs>=60)return NaN;return mins*60+secs}if(x.includes(':')){let p=x.split(':').map(Number);if(p.some(n=>!Number.isFinite(n))||p.length<2||p.length>3||p.slice(1).some(n=>n>=60||n<0)||p[0]<0)return NaN;return p.length===2?p[0]*60+p[1]:p[0]*3600+p[1]*60+p[2]}return Number(x)}
 function paceFor(distance,time){return distance>0&&time>0?time*1000/distance:NaN}
 function paceText(sec){if(!Number.isFinite(sec))return '—';let total=Math.round(sec),m=Math.floor(total/60),s=total%60;return `${m}'${String(s).padStart(2,'0')}"/km`}
 function athlete(id){return db.athletes.find(a=>a.id===id)}
@@ -129,7 +129,7 @@ function renderCalculator(){let main=$('#main');main.innerHTML=header('STRUMENTI
  $('#timerStop').onclick=()=>{if(timerRunning){clearInterval(timerInterval);timerRunning=false;$('#manualTime').value=fmtTime(timerElapsed);update()}};
  $('#timerReset').onclick=()=>{clearInterval(timerInterval);timerRunning=false;timerElapsed=0;timerStart=null;$('#timerDisplay').textContent='00:00.00';$('#manualTime').value='';update()};
  $('#addMeasure').onclick=()=>{let d=Number($('#distance').value),t=parseTime($('#manualTime').value);if(!Number.isFinite(t)||t<=0)t=timerElapsed;let hr=Number($('#heartRate').value)||null;if(!(d>0&&t>0)){toast('Inserisci una distanza e un tempo validi');return}measurements.push({distance:d,time:t,hr});renderMeasurements();$('#manualTime').value='';$('#heartRate').value='';timerElapsed=0;$('#timerDisplay').textContent='00:00.00';update()};
- $('#clearMeasure').onclick=()=>{if(measurements.length&&!confirm('Svuotare tutte le rilevazioni della sessione?'))return;measurements=[];renderMeasurements()};
+ $('#clearMeasure').onclick=()=>{clearInterval(timerInterval);timerRunning=false;timerElapsed=0;timerStart=null;measurements=[];$('#distance').value='300';$('#manualTime').value='';$('#heartRate').value='';$('#timerDisplay').textContent='00:00.00';update();renderMeasurements();toast('Calcolatore pulito')};
  $('#saveWorkout').onclick=()=>saveWorkoutModal();
  update();renderMeasurements();
 }
