@@ -1,11 +1,14 @@
-RUNNING MANAGER PWA v5
+RUNNING MANAGER PWA v4
 
-MODIFICHE
-- Rimosso il pulsante che inseriva il separatore dei secondi.
-- Il campo tempo mostra l’esempio: 3 minuti e 28 secondi -> 3'28. È possibile continuare a inserire i secondi totali (208).
-- La tastiera del campo tempo è impostata su testo per consentire l’inserimento dell’apostrofo su iPhone.
-- Il pulsante in basso è stato rinominato “Azzera sessione” e azzera timer, tempo, frequenza cardiaca, rilevazioni e ripristina la distanza a 300 metri.
-- Cache offline aggiornata alla versione v5.
+CORREZIONI
+- Il tempo nel formato 3'28'' viene interpretato correttamente come 208 secondi. Sono supportati anche 3'28", 3′28″, mm:ss e secondi totali.
+- Il pulsante Pulisci azzera il tempo, la frequenza cardiaca, le rilevazioni e il cronometro, ripristinando la distanza a 300 metri.
+- Cache offline aggiornata alla versione v4.
 
 AGGIORNAMENTO
-Prima di aggiornare, esportare un backup. Caricare tutti i file di questo pacchetto nella cartella principale del repository GitHub, sovrascrivendo quelli esistenti, quindi attendere la spunta verde in Actions.
+1. Prima di aggiornare, esportare un backup dall’app.
+2. Caricare tutti i file di questo pacchetto nella cartella principale del repository GitHub, sostituendo quelli esistenti.
+3. Fare Commit changes e attendere la spunta verde in Actions > pages build and deployment.
+4. Aprire il sito online una volta con Internet e poi riaprire l’app installata.
+
+I dati dell’archivio sono conservati nel browser e non vengono cancellati da questo aggiornamento. Il backup resta comunque consigliato.
